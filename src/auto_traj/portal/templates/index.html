@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Auto-Traj Marketplace{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to Auto-Traj Marketplace</h1>
+    <p class="hero-subtitle">Discover, analyze, and monetize agent trajectory data</p>
+
+    <div class="hero-actions">
+        <a href="/catalog" class="btn btn-primary">Browse Catalog</a>
+        <a href="/analytics" class="btn btn-secondary">View Analytics</a>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ usage.api_calls }}</div>
+        <div class="stat-label">API Calls This Month</div>
+        <div class="stat-meta">of {{ usage.api_limit }} limit</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-value">{{ usage.downloads }}</div>
+        <div class="stat-label">Total Downloads</div>
+        <div class="stat-meta">all time</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-value">${{ usage.this_month_cost }}</div>
+        <div class="stat-label">This Month's Cost</div>
+        <div class="stat-meta">USD</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Available Trajectories</div>
+        <div class="stat-meta">in catalog</div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Quick Actions</h2>
+    <div class="action-grid">
+        <a href="/catalog" class="action-card">
+            <div class="action-icon">🔍</div>
+            <div class="action-title">Browse Data</div>
+            <div class="action-desc">Search and filter trajectory catalog</div>
+        </a>
+
+        <a href="/downloads" class="action-card">
+            <div class="action-icon">📥</div>
+            <div class="action-title">Request Export</div>
+            <div class="action-desc">Download data in various formats</div>
+        </a>
+
+        <a href="/subscription" class="action-card">
+            <div class="action-icon">⬆️</div>
+            <div class="action-title">Upgrade Plan</div>
+            <div class="action-desc">Increase your API limits</div>
+        </a>
+
+        <a href="/settings" class="action-card">
+            <div class="action-icon">🔑</div>
+            <div class="action-title">API Keys</div>
+            <div class="action-desc">Manage your access credentials</div>
+        </a>
+    </div>
+</div>
+{% endblock %}

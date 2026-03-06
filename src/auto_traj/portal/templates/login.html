@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Auto-Traj Marketplace{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h1>Auto-Traj</h1>
+            <p>Agent-Native Trajectory Marketplace</p>
+        </div>
+
+        <form method="post" action="/login" class="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+
+        <div class="login-footer">
+            <p>Demo mode: Use any username/password to sign in</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

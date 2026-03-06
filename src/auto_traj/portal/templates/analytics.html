@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - Auto-Traj Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Usage Analytics</h1>
+    <p class="page-subtitle">Monitor your API usage and costs</p>
+</div>
+
+<div class="usage-overview">
+    <div class="usage-card">
+        <div class="usage-label">API Calls This Month</div>
+        <div class="usage-value">{{ usage.api_calls }}</div>
+        <div class="usage-bar">
+            <div class="usage-progress" style="width: {{ (usage.api_calls / usage.api_limit * 100)|int }}%"></div>
+        </div>
+        <div class="usage-meta">{{ usage.api_calls }} of {{ usage.api_limit }} used</div>
+    </div>
+
+    <div class="usage-card">
+        <div class="usage-label">Total Downloads</div>
+        <div class="usage-value">{{ usage.downloads }}</div>
+        <div class="usage-meta">all time</div>
+    </div>
+
+    <div class="usage-card">
+        <div class="usage-label">This Month's Cost</div>
+        <div class="usage-value">${{ usage.this_month_cost }}</div>
+        <div class="usage-meta">USD</div>
+    </div>
+</div>
+
+<div class="charts-grid">
+    <div class="chart-container">
+        <h3>Daily API Usage</h3>
+        <canvas id="usageChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h3>Cost by Quality Tier</h3>
+        <canvas id="costChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h3>Framework Distribution</h3>
+        <canvas id="frameworkChart"></canvas>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// Fetch analytics data and render charts
+fetch('/api/analytics/usage')
+    .then(res => res.json())
+    .then(data => {
+        renderUsageChart(data.daily_usage);
+        renderCostChart(data.cost_by_tier);
+        renderFrameworkChart(data.framework_usage);
+    });
+
+function renderUsageChart(dailyData) {
+    const ctx = document.getElementById('usageChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: dailyData.map(d => d.date),
+            datasets: [{
+                label: 'API Calls',
+                data: dailyData.map(d => d.api_calls),
+                borderColor: '#6366f1',
+                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                fill: true,
+                tension: 0.4
+            }, {
+                label: 'Downloads',
+                data: dailyData.map(d => d.downloads),
+                borderColor: '#10b981',
+                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+}
+
+function renderCostChart(costData) {
+    const ctx = document.getElementById('costChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: Object.keys(costData).map(k => k.charAt(0).toUpperCase() + k.slice(1)),
+            datasets: [{
+                label: 'Cost (USD)',
+                data: Object.values(costData),
+                backgroundColor: ['#6366f1', '#10b981', '#f59e0b']
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+}
+
+function renderFrameworkChart(frameworkData) {
+    const ctx = document.getElementById('frameworkChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: Object.keys(frameworkData).map(k => k.charAt(0).toUpperCase() + k.slice(1)),
+            datasets: [{
+                data: Object.values(frameworkData),
+                backgroundColor: ['#6366f1', '#10b981', '#f59e0b']
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+}
+</script>
+{% endblock %}

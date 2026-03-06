@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Data Catalog - Auto-Traj Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Data Catalog</h1>
+    <p class="page-subtitle">Browse and search available trajectory data</p>
+</div>
+
+<div class="catalog-filters">
+    <div class="filter-group">
+        <label>Search</label>
+        <input type="text" id="searchInput" placeholder="Search trajectories..." class="form-control">
+    </div>
+
+    <div class="filter-group">
+        <label>Framework</label>
+        <select id="frameworkFilter" class="form-control">
+            <option value="">All Frameworks</option>
+            <option value="langchain">LangChain</option>
+            <option value="autogen">AutoGen</option>
+            <option value="crewai">CrewAI</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label>Min Quality</label>
+        <select id="qualityFilter" class="form-control">
+            <option value="">All</option>
+            <option value="0.8">High (≥0.8)</option>
+            <option value="0.5">Medium (≥0.5)</option>
+            <option value="0">All (≥0.0)</option>
+        </select>
+    </div>
+
+    <button onclick="searchCatalog()" class="btn btn-primary">Search</button>
+</div>
+
+<div class="catalog-results" id="catalogResults">
+    {% for traj in trajectories %}
+    <div class="trajectory-card">
+        <div class="traj-header">
+            <h3>{{ traj.trajectory_id }}</h3>
+            <span class="badge badge-{{ 'high' if traj.quality_score >= 0.8 else 'medium' if traj.quality_score >= 0.5 else 'low' }}">
+                Quality: {{ traj.quality_score }}
+            </span>
+        </div>
+
+        <div class="traj-body">
+            <p><strong>Task:</strong> {{ traj.task_description }}</p>
+            <p><strong>Framework:</strong> {{ traj.agent_framework|title }}</p>
+            <p><strong>Steps:</strong> {{ traj.num_steps }}</p>
+            <p><strong>Status:</strong> <span class="status status-{{ traj.status }}">{{ traj.status|title }}</span></p>
+            <p><strong>Price:</strong> {% if traj.price_usd > 0 %}${{ traj.price_usd }}{% else %}Free{% endif %}</p>
+        </div>
+
+        <div class="traj-actions">
+            <a href="/catalog/{{ traj.trajectory_id }}" class="btn btn-secondary">View Details</a>
+            <button onclick="requestDownload('{{ traj.trajectory_id }}')" class="btn btn-primary">
+                Add to Download
+            </button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="download-bar hidden" id="downloadBar">
+    <span>Selected for download: <strong id="selectedCount">0</strong> trajectories</span>
+    <div>
+        <button onclick="clearSelection()" class="btn btn-secondary">Clear</button>
+        <a href="/downloads" class="btn btn-primary">View Downloads</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let selectedTrajectories = new Set();
+
+function searchCatalog() {
+    const query = document.getElementById('searchInput').value;
+    const framework = document.getElementById('frameworkFilter').value;
+    const minQuality = document.getElementById('qualityFilter').value;
+
+    const params = new URLSearchParams();
+    if (query) params.append('query', query);
+    if (framework) params.append('framework', framework);
+    if (minQuality) params.append('min_quality', minQuality);
+
+    fetch(`/api/catalog/search?${params}`)
+        .then(res => res.json())
+        .then(data => {
+            displayResults(data.results);
+        });
+}
+
+function displayResults(results) {
+    const container = document.getElementById('catalogResults');
+    container.innerHTML = results.map(traj => `
+        <div class="trajectory-card">
+            <div class="traj-header">
+                <h3>${traj.trajectory_id}</h3>
+                <span class="badge badge-${traj.quality_score >= 0.8 ? 'high' : traj.quality_score >= 0.5 ? 'medium' : 'low'}">
+                    Quality: ${traj.quality_score}
+                </span>
+            </div>
+            <div class="traj-body">
+                <p><strong>Task:</strong> ${traj.task_description}</p>
+                <p><strong>Framework:</strong> ${traj.agent_framework}</p>
+                <p><strong>Price:</strong> ${traj.price_usd > 0 ? '$' + traj.price_usd : 'Free'}</p>
+            </div>
+            <div class="traj-actions">
+                <a href="/catalog/${traj.trajectory_id}" class="btn btn-secondary">View Details</a>
+                <button onclick="requestDownload('${traj.trajectory_id}')" class="btn btn-primary">
+                    ${selectedTrajectories.has(traj.trajectory_id) ? 'Selected' : 'Add to Download'}
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function requestDownload(trajId) {
+    if (selectedTrajectories.has(trajId)) {
+        selectedTrajectories.delete(trajId);
+    } else {
+        selectedTrajectories.add(trajId);
+    }
+    updateDownloadBar();
+    searchCatalog(); // Refresh to update button states
+}
+
+function updateDownloadBar() {
+    const bar = document.getElementById('downloadBar');
+    const count = document.getElementById('selectedCount');
+    count.textContent = selectedTrajectories.size;
+
+    if (selectedTrajectories.size > 0) {
+        bar.classList.remove('hidden');
+    } else {
+        bar.classList.add('hidden');
+    }
+}
+
+function clearSelection() {
+    selectedTrajectories.clear();
+    updateDownloadBar();
+    searchCatalog();
+}
+</script>
+{% endblock %}

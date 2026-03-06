@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy & Compliance - Auto-Traj Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Privacy & GDPR Compliance</h1>
+    <p class="page-subtitle">Your data rights and privacy controls</p>
+</div>
+
+<div class="compliance-grid">
+    <div class="compliance-section">
+        <h2>📊 Your Data Rights</h2>
+        <p>You have the following rights under GDPR and other privacy regulations:</p>
+        <ul>
+            <li><strong>Right to Access:</strong> Request a copy of all your personal data</li>
+            <li><strong>Right to Portability:</strong> Export your data in a machine-readable format</li>
+            <li><strong>Right to Erasure:</strong> Request deletion of your personal data</li>
+            <li><strong>Right to Rectification:</strong> Correct inaccurate personal data</li>
+        </ul>
+    </div>
+
+    <div class="compliance-section">
+        <h2>🔒 Data Security</h2>
+        <p>We implement industry-standard security measures:</p>
+        <ul>
+            <li>Encryption at rest and in transit</li>
+            <li>Secure API key authentication</li>
+            <li>Rate limiting to prevent abuse</li>
+            <li>Regular security audits</li>
+        </ul>
+    </div>
+
+    <div class="compliance-section">
+        <h2>📜 Data Retention</h2>
+        <p>We retain your data according to the following policies:</p>
+        <ul>
+            <li><strong>Active User Data:</strong> Retained while your account is active</li>
+            <li><strong>Trajectory Data:</strong> Retained per your subscription tier</li>
+            <li><strong>Logs & Metadata:</strong> Retained for up to 1 year</li>
+            <li><strong>Deleted Data:</strong> Securely erased within 30 days</li>
+        </ul>
+    </div>
+</div>
+
+<div class="compliance-actions">
+    <h2>Take Action</h2>
+    <div class="action-cards">
+        <form method="post" action="/compliance/export-my-data" class="action-form">
+            <h3>📥 Export My Data</h3>
+            <p>Request a copy of all your personal data in JSON format</p>
+            <button type="submit" class="btn btn-primary">Request Export</button>
+        </form>
+
+        <form method="post" action="/compliance/delete-my-data" class="action-form warning">
+            <h3>🗑️ Delete My Data</h3>
+            <p>Request permanent deletion of your account and all associated data</p>
+            <button type="submit" class="btn btn-danger">Request Deletion</button>
+            <small class="text-muted">⚠️ This action cannot be undone</small>
+        </form>
+    </div>
+</div>
+
+<div class="compliance-info">
+    <h2>Data Processing Locations</h2>
+    <p><strong>Storage:</strong> All data is stored in secure, SOC 2 certified data centers</p>
+    <p><strong>Processing:</strong> Data processing occurs in the United States</p>
+    <p><strong>International Transfers:</strong> We use standard contractual clauses (SCCs) for EU-US data transfers</p>
+
+    <h2>Contact for Privacy Matters</h2>
+    <p>For privacy-related questions or concerns, contact us at:</p>
+    <p><strong>Email:</strong> privacy@auto-traj.com</p>
+    <p><strong>Address:</strong> 123 AI Street, San Francisco, CA 94102</p>
+</div>
+{% endblock %}
+
+<style>
+.compliance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.compliance-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.compliance-section h2 {
+    margin-bottom: 1rem;
+}
+
+.compliance-section ul {
+    list-style: none;
+}
+
+.compliance-section li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.compliance-section li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+}
+
+.compliance-actions {
+    margin: 3rem 0;
+}
+
+.action-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.action-form {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.action-form.warning {
+    border: 2px solid var(--danger);
+}
+
+.action-form h3 {
+    margin-bottom: 1rem;
+}
+
+.action-form p {
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.compliance-info {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+    margin-top: 2rem;
+}
+
+.compliance-info h2 {
+    margin-top: 2rem;
+}
+
+.compliance-info h2:first-child {
+    margin-top: 0;
+}
+</style>
+{% endblock %}
