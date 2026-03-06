@@ -11,6 +11,16 @@ from .seccomp_profile import (
     create_python_execution_profile,
 )
 
+from .pii_scanner import (
+    SensitivityLevel,
+    DataLeak,
+    ScanResult,
+    PIIPattern,
+    SecretPattern,
+    PIISecretScanner,
+    TrajectoryDataScanner,
+)
+
 __all__ = [
     "SyscallArch",
     "SeccompAction",
@@ -20,4 +30,11 @@ __all__ = [
     "SeccompEnforcer",
     "create_minimal_profile",
     "create_python_execution_profile",
+    "SensitivityLevel",
+    "DataLeak",
+    "ScanResult",
+    "PIIPattern",
+    "SecretPattern",
+    "PIISecretScanner",
+    "TrajectoryDataScanner",
 ]
