@@ -34,6 +34,19 @@ from .tiered_evaluator import (
     evaluate_tiered_sync,
 )
 
+from .reward_model import (
+    PreferenceType,
+    TrajectoryPair,
+    RewardModelConfig as RewardModelTrainingConfig,
+    TrainingResult,
+    PreferenceDatasetBuilder,
+    BradleyTerryRewardModel,
+    ActiveLearningLoop,
+    RewardModelServer,
+    train_reward_model,
+    create_preference_dataset,
+)
+
 __all__ = [
     # Primitives
     "QualityFilterResult",
@@ -65,4 +78,15 @@ __all__ = [
     "TieredEvaluator",
     "evaluate_tiered",
     "evaluate_tiered_sync",
+    # Reward Model
+    "PreferenceType",
+    "TrajectoryPair",
+    "RewardModelTrainingConfig",
+    "TrainingResult",
+    "PreferenceDatasetBuilder",
+    "BradleyTerryRewardModel",
+    "ActiveLearningLoop",
+    "RewardModelServer",
+    "train_reward_model",
+    "create_preference_dataset",
 ]
