@@ -1201,7 +1201,7 @@ TIER_POLICY = {
   - GPT-4.1/Claude detailed evaluation (top 5%)
   - Batch evaluation for cost efficiency
 
-- [ ] **Reward Model Training**
+- [x] **Reward Model Training**
   - Trajectory preference dataset creation
   - Bradley-Terry reward model implementation
   - Active learning for efficient labeling
