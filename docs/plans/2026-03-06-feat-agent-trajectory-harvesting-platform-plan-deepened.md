@@ -1185,7 +1185,7 @@ TIER_POLICY = {
 
 **Deliverables**:
 
-- [ ] **Multi-Stage Quality Pipeline (Refactored for Agent-Native)**
+- [x] **Multi-Stage Quality Pipeline (Refactored for Agent-Native)**
   - **Atomic primitives** (NOT hardcoded pipeline):
     - `validate_schema()` - ATIF validation
     - `detect_anomalies()` - Statistical filtering
@@ -1195,7 +1195,7 @@ TIER_POLICY = {
   - Agents compose pipelines via prompts
   - Human-in-the-loop review interface
 
-- [ ] **Tiered LLM Evaluation**
+- [x] **Tiered LLM Evaluation**
   - Statistical pre-filtering (reject 95% of low-quality)
   - o3-mini screening (10% reach full evaluation)
   - GPT-4.1/Claude detailed evaluation (top 5%)
