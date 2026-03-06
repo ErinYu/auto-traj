@@ -17,6 +17,13 @@ from .web_interaction_sandbox import (
     BrowserConfig,
     BrowserType,
 )
+from .firecracker_sandbox import (
+    FirecrackerSandbox,
+    FirecrackerConfig,
+    FirecrackerStatus,
+    VMSnapshot,
+    FirecrackerPool,
+)
 from .sandbox_pool import SandboxPool
 
 __all__ = [
@@ -34,5 +41,10 @@ __all__ = [
     "WebInteractionSandbox",
     "BrowserConfig",
     "BrowserType",
+    "FirecrackerSandbox",
+    "FirecrackerConfig",
+    "FirecrackerStatus",
+    "VMSnapshot",
+    "FirecrackerPool",
     "SandboxPool",
 ]
