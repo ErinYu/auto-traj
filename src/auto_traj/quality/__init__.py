@@ -21,7 +21,21 @@ from .primitives import (
     create_fast_pipeline,
 )
 
+from .tiered_evaluator import (
+    EvaluationTier,
+    TierRecommendation,
+    TierEvaluationConfig,
+    TierEvaluationResult,
+    StatisticalPreFilter,
+    O3MiniScreeningLayer,
+    PremiumEvaluationLayer,
+    TieredEvaluator,
+    evaluate_tiered,
+    evaluate_tiered_sync,
+)
+
 __all__ = [
+    # Primitives
     "QualityFilterResult",
     "QualityContext",
     "PrimitiveType",
@@ -40,4 +54,15 @@ __all__ = [
     "create_standard_pipeline",
     "create_rigorous_pipeline",
     "create_fast_pipeline",
+    # Tiered Evaluator
+    "EvaluationTier",
+    "TierRecommendation",
+    "TierEvaluationConfig",
+    "TierEvaluationResult",
+    "StatisticalPreFilter",
+    "O3MiniScreeningLayer",
+    "PremiumEvaluationLayer",
+    "TieredEvaluator",
+    "evaluate_tiered",
+    "evaluate_tiered_sync",
 ]
