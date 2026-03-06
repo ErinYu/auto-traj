@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Downloads - Auto-Traj Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Download Center</h1>
+    <p class="page-subtitle">Manage your data exports and downloads</p>
+</div>
+
+<div class="new-download">
+    <h2>Request New Export</h2>
+    <form method="post" action="/downloads/request" class="export-form">
+        <div class="form-group">
+            <label>Trajectory IDs (comma-separated)</label>
+            <input type="text" name="trajectory_ids" class="form-control"
+                   placeholder="traj_001, traj_002, traj_003" required>
+            <small>Enter trajectory IDs from the catalog</small>
+        </div>
+
+        <div class="form-group">
+            <label>Export Format</label>
+            <select name="format" class="form-control">
+                <option value="json">JSON</option>
+                <option value="csv">CSV</option>
+                <option value="parquet">Parquet</option>
+                <option value="pickle">Pickle</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Generate Download Link</button>
+    </form>
+</div>
+
+<div class="downloads-list">
+    <h2>Available Downloads</h2>
+    {% if downloads %}
+    {% for dl in downloads %}
+    <div class="download-card">
+        <div class="download-header">
+            <h3>{{ dl.link_id }}</h3>
+            <span class="badge badge-{{ dl.status }}">{{ dl.status|title }}</span>
+        </div>
+        <div class="download-body">
+            <p><strong>Trajectory:</strong> {{ dl.trajectory_id }}</p>
+            <p><strong>Format:</strong> {{ dl.format|title }}</p>
+            <p><strong>Created:</strong> {{ dl.created_at }}</p>
+            <p><strong>Expires:</strong> {{ dl.expires_at }}</p>
+            {% if dl.status == 'ready' %}
+            <a href="{{ dl.download_url }}" class="btn btn-primary">Download</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="empty-state">No downloads available. Request your first export above.</p>
+    {% endif %}
+</div>
+{% endblock %}

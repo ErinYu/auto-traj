@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Billing - Auto-Traj Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Billing & Usage</h1>
+    <p class="page-subtitle">View your usage costs and billing history</p>
+</div>
+
+<div class="billing-overview">
+    <h2>Current Month</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">API Calls</div>
+            <div class="stat-value">{{ usage.api_calls }}</div>
+            <div class="stat-meta">of {{ usage.api_limit }} included</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Downloads</div>
+            <div class="stat-value">{{ usage.downloads }}</div>
+            <div class="stat-meta">this month</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">This Month</div>
+            <div class="stat-value">${{ usage.this_month_cost }}</div>
+            <div class="stat-meta">USD</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Total All Time</div>
+            <div class="stat-value">${{ usage.total_cost_usd }}</div>
+            <div class="stat-meta">USD</div>
+        </div>
+    </div>
+</div>
+
+<div class="billing-section">
+    <h2>Rate Limit Status</h2>
+    <div class="usage-card">
+        <div class="usage-label">API Calls This Month</div>
+        <div class="usage-value">{{ usage.api_calls }} / {{ usage.api_limit }}</div>
+        <div class="usage-bar">
+            <div class="usage-progress" style="width: {{ (usage.api_calls / usage.api_limit * 100)|int }}%"></div>
+        </div>
+        <div class="usage-meta">
+            {{ usage.api_limit - usage.api_calls }} remaining this month
+        </div>
+    </div>
+</div>
+
+<div class="billing-section">
+    <h2>Pricing Tiers</h2>
+    <p>Upgrade your plan to increase your API limits and get access to premium features.</p>
+    <a href="/subscription" class="btn btn-primary">View Subscription Plans</a>
+</div>
+
+<div class="billing-section">
+    <h2>Billing History</h2>
+    <div class="billing-history">
+        <div class="history-item">
+            <div class="history-month">March 2026</div>
+            <div class="history-amount">${{ usage.this_month_cost }}</div>
+            <div class="history-status">Current Month</div>
+        </div>
+        <div class="history-item">
+            <div class="history-month">February 2026</div>
+            <div class="history-amount">$0.00</div>
+            <div class="history-status badge badge-success">Paid</div>
+        </div>
+        <div class="history-item">
+            <div class="history-month">January 2026</div>
+            <div class="history-amount">$0.00</div>
+            <div class="history-status badge badge-success">Paid</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+<style>
+.billing-overview,
+.billing-section {
+    margin: 2rem 0;
+}
+
+.billing-history {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.history-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-month {
+    font-weight: 500;
+}
+
+.history-amount {
+    text-align: right;
+}
+
+.history-status {
+    text-align: right;
+}
+
+.trajectory-detail {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.detail-section {
+    margin-bottom: 2rem;
+}
+
+.detail-section h2 {
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.detail-item {
+    padding: 1rem;
+    background: var(--light);
+    border-radius: 0.5rem;
+}
+
+.detail-item label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-light);
+}
+
+.detail-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.provenance-info,
+.lineage-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.lineage-info p {
+    padding: 0.5rem;
+    background: var(--light);
+    border-radius: 0.25rem;
+}
+</style>

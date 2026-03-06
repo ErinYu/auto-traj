@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Subscription - Auto-Traj Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Subscription Management</h1>
+    <p class="page-subtitle">Manage your plan and billing</p>
+</div>
+
+<div class="current-plan">
+    <h2>Current Plan: {{ current_tier.name }}</h2>
+    <div class="plan-details">
+        <div class="plan-price">${{ current_tier.price }}/month</div>
+        <div class="plan-features">
+            <h4>Features:</h4>
+            <ul>
+                {% for feature in current_tier.features %}
+                <li>{{ feature }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="plan-limits">
+            <h4>API Limit: {{ current_tier.api_limit }}/day</h4>
+        </div>
+    </div>
+</div>
+
+<div class="upgrade-section">
+    <h2>Upgrade Your Plan</h2>
+    <div class="plans-grid">
+        {% for tier_key, tier in all_tiers.items() %}
+        {% if tier_key != user.tier %}
+        <div class="plan-card">
+            <h3>{{ tier.name }}</h3>
+            <div class="plan-price">${{ tier.price }}<small>/month</small></div>
+            <div class="plan-features">
+                <ul>
+                    {% for feature in tier.features %}
+                    <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <form method="post" action="/subscription/upgrade">
+                <input type="hidden" name="tier" value="{{ tier_key }}">
+                <button type="submit" class="btn btn-primary">Upgrade to {{ tier.name }}</button>
+            </form>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

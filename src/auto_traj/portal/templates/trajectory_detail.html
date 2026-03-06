@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}{{ trajectory.trajectory_id }} - Auto-Traj Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <a href="/catalog" class="btn btn-secondary">← Back to Catalog</a>
+    <h1>{{ trajectory.trajectory_id }}</h1>
+</div>
+
+<div class="trajectory-detail">
+    <div class="detail-section">
+        <h2>Trajectory Overview</h2>
+        <div class="detail-grid">
+            <div class="detail-item">
+                <label>Task Description</label>
+                <span>{{ trajectory.task_description }}</span>
+            </div>
+            <div class="detail-item">
+                <label>Agent Framework</label>
+                <span>{{ trajectory.agent_framework|title }}</span>
+            </div>
+            <div class="detail-item">
+                <label>Quality Score</label>
+                <span class="badge badge-{{ 'high' if trajectory.quality_score >= 0.8 else 'medium' if trajectory.quality_score >= 0.5 else 'low' }}">
+                    {{ trajectory.quality_score }}
+                </span>
+            </div>
+            <div class="detail-item">
+                <label>Status</label>
+                <span class="status status-{{ trajectory.status }}">{{ trajectory.status|title }}</span>
+            </div>
+            <div class="detail-item">
+                <label>Number of Steps</label>
+                <span>{{ trajectory.num_steps }}</span>
+            </div>
+            <div class="detail-item">
+                <label>Timestamp</label>
+                <span>{{ trajectory.timestamp }}</span>
+            </div>
+            <div class="detail-item">
+                <label>Price</label>
+                <span>{% if trajectory.price_usd > 0 %}${{ trajectory.price_usd }}{% else %}Free{% endif %}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-section">
+        <h2>Data Provenance</h2>
+        {% if provenance %}
+        <div class="provenance-info">
+            <div class="detail-item">
+                <label>Source Type</label>
+                <span>{{ provenance.origin.source_type.value|title }}</span>
+            </div>
+            <div class="detail-item">
+                <label>Source ID</label>
+                <span>{{ provenance.origin.source_id }}</span>
+            </div>
+            <div class="detail-item">
+                <label>Created At</label>
+                <span>{{ provenance.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+            </div>
+            <div class="detail-item">
+                <label>Current Custodian</label>
+                <span>{{ provenance.current_custodian }}</span>
+            </div>
+        </div>
+        {% else %}
+        <p class="text-muted">No provenance information available.</p>
+        {% endif %}
+    </div>
+
+    <div class="detail-section">
+        <h2>Data Lineage</h2>
+        {% if lineage %}
+        <div class="lineage-info">
+            <p><strong>Total Nodes:</strong> {{ lineage.total_nodes }}</p>
+            <p><strong>Total Edges:</strong> {{ lineage.total_edges }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="detail-actions">
+        <button onclick="requestDownload('{{ trajectory.trajectory_id }}')" class="btn btn-primary">
+            Download Data
+        </button>
+        <a href="/catalog" class="btn btn-secondary">Back to Catalog</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function requestDownload(trajId) {
+    // Redirect to downloads page with this trajectory pre-selected
+    window.location.href = `/downloads?traj=${trajId}`;
+}
+</script>
+{% endblock %}

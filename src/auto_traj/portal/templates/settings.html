@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Auto-Traj Marketplace{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Settings</h1>
+    <p class="page-subtitle">Manage your account and API keys</p>
+</div>
+
+<div class="settings-section">
+    <h2>Account Information</h2>
+    <div class="account-info">
+        <div class="info-row">
+            <label>Name:</label>
+            <span>{{ user.name }}</span>
+        </div>
+        <div class="info-row">
+            <label>Email:</label>
+            <span>{{ user.email }}</span>
+        </div>
+        <div class="info-row">
+            <label>User ID:</label>
+            <span>{{ user.user_id }}</span>
+        </div>
+        <div class="info-row">
+            <label>Current Tier:</label>
+            <span class="badge badge-{{ user.tier }}">{{ user.tier|title }}</span>
+        </div>
+        <div class="info-row">
+            <label>Member Since:</label>
+            <span>{{ user.created_at.strftime('%Y-%m-%d') }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="settings-section">
+    <h2>API Keys</h2>
+    <div class="api-keys">
+        <div class="api-key-card">
+            <div class="api-key-header">
+                <h3>Production Key</h3>
+                <span class="badge badge-success">Active</span>
+            </div>
+            <div class="api-key-body">
+                <code>{{ user.api_key[:20] }}...{{ user.api_key[-4:] }}</code>
+                <button onclick="copyToClipboard('{{ user.api_key }}')" class="btn btn-sm btn-secondary">Copy</button>
+            </div>
+            <div class="api-key-footer">
+                <small>Created: {{ user.created_at.strftime('%Y-%m-%d') }}</small>
+            </div>
+        </div>
+    </div>
+
+    <form method="post" action="/settings/api-key" class="mt-4">
+        <button type="submit" class="btn btn-warning">Regenerate API Key</button>
+        <small class="text-muted">⚠️ This will invalidate your existing key</small>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        alert('API key copied to clipboard!');
+    });
+}
+</script>
+{% endblock %}

@@ -152,3 +152,4 @@ Thumbs.db
 /data/
 sandbox-states/
 trajectory-exports/
+.worktrees

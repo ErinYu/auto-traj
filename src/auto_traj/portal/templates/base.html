@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Auto-Traj Marketplace{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">Auto-Traj</a>
+            </div>
+            <div class="nav-links">
+                <a href="/catalog">Catalog</a>
+                <a href="/analytics">Analytics</a>
+                <a href="/downloads">Downloads</a>
+                <a href="/subscription">Subscription</a>
+                <a href="/settings">Settings</a>
+            </div>
+            <div class="nav-user">
+                {% if user %}
+                <span>{{ user.name }}</span>
+                <span class="badge badge-{{ user.tier }}">{{ user.tier|title }}</span>
+                <a href="/logout">Logout</a>
+                {% else %}
+                <a href="/login" class="btn btn-primary btn-sm">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Auto-Traj. Agent-Native Trajectory Marketplace.</p>
+            <div class="footer-links">
+                <a href="/compliance">Privacy & GDPR</a>
+                <a href="/billing">Billing</a>
+                <a href="/settings">Settings</a>
+            </div>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
