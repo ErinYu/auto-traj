@@ -8,11 +8,8 @@ Research insights from deepened plan:
 - Compatible with LangChain 0.3+ callback system
 """
 
-from typing import Any
+from typing import Any, Dict, List, Optional, TYPE_CHECKING, Union
 from datetime import datetime
-
-from langchain.callbacks import BaseCallbackHandler
-from langchain.agents import AgentExecutor
 
 from ...trajectory.schemas.atif_v16 import (
     ATIFTrajectory,
@@ -21,7 +18,36 @@ from ...trajectory.schemas.atif_v16 import (
 )
 
 
-class TrajectoryCallbackHandler(BaseCallbackHandler):
+def _import_langchain():
+    """Lazy import langchain to allow testing without it installed."""
+    try:
+        from langchain.callbacks import BaseCallbackHandler
+        from langchain.agents import AgentExecutor
+        return BaseCallbackHandler, AgentExecutor, None
+    except ImportError:
+        return None, None, "langchain not installed"
+
+
+# Try to import langchain
+_LangChainBaseCallbackHandler, _AgentExecutor, _import_error = _import_langchain()
+
+
+# Stub base class for type checking when langchain is not available
+if _LangChainBaseCallbackHandler is None:
+    class _StubCallbackHandler:
+        """Stub class when langchain is not available."""
+        pass
+
+    _LangChainBaseCallbackHandler = _StubCallbackHandler  # type: ignore
+
+
+# For type checking
+if TYPE_CHECKING:
+    from langchain.callbacks import BaseCallbackHandler
+    from langchain.agents import AgentExecutor
+
+
+class TrajectoryCallbackHandler(_LangChainBaseCallbackHandler):  # type: ignore
     """
     LangChain callback handler for transparent trajectory recording.
 
@@ -43,7 +69,12 @@ class TrajectoryCallbackHandler(BaseCallbackHandler):
         agent_id: str = "langchain-agent",
         environment_type: str = "code-execution",
     ):
-        super().__init__()
+        if _import_error:
+            raise ImportError(
+                f"langchain is required for TrajectoryCallbackHandler. "
+                f"Install it with: pip install 'langchain>=0.3.0'"
+            )
+        super().__init__()  # type: ignore
         self.trajectory = ATIFTrajectory(
             trajectory_id=self._generate_id(),
             agent_id=agent_id,
@@ -55,7 +86,7 @@ class TrajectoryCallbackHandler(BaseCallbackHandler):
 
     def on_llm_start(
         self,
-        prompts: list[str],
+        prompts: List[str],
         **kwargs: Any,
     ) -> None:
         """Capture LLM input as agent thought."""
@@ -73,7 +104,7 @@ class TrajectoryCallbackHandler(BaseCallbackHandler):
     def on_tool_start(
         self,
         tool_name: str,
-        inputs: dict[str, Any],
+        inputs: Dict[str, Any],
         **kwargs: Any,
     ) -> None:
         """Capture tool use action."""
@@ -162,15 +193,21 @@ class LangChainAdapter:
 
     def wrap_agent(
         self,
-        agent: AgentExecutor,
+        agent: Any,  # AgentExecutor when langchain is available
         task_description: str,
-        agent_id: str | None = None,
-    ) -> AgentExecutor:
+        agent_id: Optional[str] = None,
+    ) -> Any:
         """
         Wrap LangChain agent with trajectory recording.
 
         Returns modified agent with callback handler attached.
         """
+        if _import_error:
+            raise ImportError(
+                f"langchain is required for LangChainAdapter. "
+                f"Install it with: pip install 'langchain>=0.3.0'"
+            )
+
         handler = TrajectoryCallbackHandler(
             task_description=task_description,
             agent_id=agent_id or f"langchain-{id(agent)}",
@@ -186,7 +223,7 @@ class LangChainAdapter:
 
         return agent
 
-    def extract_trajectory(self, agent: AgentExecutor) -> ATIFTrajectory:
+    def extract_trajectory(self, agent: Any) -> ATIFTrajectory:
         """Extract recorded trajectory from agent."""
         handler = getattr(agent, "_trajectory_handler", None)
         if handler:

@@ -10,7 +10,7 @@ Research insights from deepened plan:
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Dict, Optional
 from datetime import datetime
 from enum import Enum
 
@@ -57,10 +57,10 @@ class ExecutionResult:
     """Result of code execution in sandbox."""
     success: bool
     output: str
-    error: str | None = None
-    exit_code: int | None = None
-    duration_ms: int | None = None
-    memory_used_mb: float | None = None
+    error: Optional[str] = None
+    exit_code: Optional[int] = None
+    duration_ms: Optional[int] = None
+    memory_used_mb: Optional[float] = None
 
 
 class SandboxInterface(ABC):
@@ -87,13 +87,13 @@ class SandboxInterface(ABC):
     async def execute(
         self,
         code: str,
-        timeout_seconds: int | None = None,
+        timeout_seconds: Optional[int] = None,
     ) -> ExecutionResult:
         """Execute code in sandbox and return result."""
         pass
 
     @abstractmethod
-    async def validate_isolation(self) -> dict[str, bool]:
+    async def validate_isolation(self) -> Dict[str, bool]:
         """
         Verify sandbox isolation guarantees.
 

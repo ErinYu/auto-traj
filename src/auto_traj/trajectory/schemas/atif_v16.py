@@ -9,7 +9,7 @@ Research-backed implementation from:
 """
 
 from enum import Enum
-from typing import Literal
+from typing import Literal, Optional
 from datetime import datetime
 from pydantic import BaseModel, Field, field_validator, ConfigDict
 
@@ -76,9 +76,9 @@ class TrajectoryStep(BaseModel):
     observation_metadata: dict = Field(default_factory=dict)
 
     # Metrics
-    token_count: int | None = None
-    cost_usd: float | None = None
-    duration_ms: int | None = None
+    token_count: Optional[int] = None
+    cost_usd: Optional[float] = None
+    duration_ms: Optional[int] = None
 
 
 class ATIFTrajectory(BaseModel):
@@ -108,7 +108,7 @@ class ATIFTrajectory(BaseModel):
     agent_framework: Literal[
         "langchain", "autogen", "crewai", "openai", "metagpt"
     ]
-    parent_trajectory_id: str | None = Field(
+    parent_trajectory_id: Optional[str] = Field(
         None,
         description="Parent trajectory ID for multi-agent hierarchy",
     )
@@ -119,7 +119,7 @@ class ATIFTrajectory(BaseModel):
 
     # Timing
     start_time: datetime
-    end_time: datetime | None = None
+    end_time: Optional[datetime] = None
     status: StepStatus = StepStatus.PENDING
 
     # Steps (validated for sequential numbering)
@@ -128,12 +128,12 @@ class ATIFTrajectory(BaseModel):
     # Aggregated metrics
     total_tokens: int = 0
     total_cost_usd: float = 0.0
-    total_duration_ms: int | None = None
+    total_duration_ms: Optional[int] = None
 
     # Quality scores (added during refinement)
-    quality_score: float | None = None
-    llm_score: float | None = None
-    reward_score: float | None = None
+    quality_score: Optional[float] = None
+    llm_score: Optional[float] = None
+    reward_score: Optional[float] = None
 
     # Metadata
     created_at: datetime = Field(default_factory=datetime.utcnow)

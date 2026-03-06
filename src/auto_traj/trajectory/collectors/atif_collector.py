@@ -9,7 +9,7 @@ Research insights:
 """
 
 from datetime import datetime
-from typing import Any
+from typing import Any, Dict, Optional
 
 from ..schemas.atif_v16 import ATIFTrajectory, TrajectoryStep, StepStatus
 
@@ -31,7 +31,7 @@ class TrajectoryCollector:
         task_description: str,
         agent_framework: str = "custom",
         environment_type: str = "code-execution",
-        parent_trajectory_id: str | None = None,
+        parent_trajectory_id: Optional[str] = None,
     ):
         self.trajectory = ATIFTrajectory(
             trajectory_id=self._generate_id(),
@@ -60,7 +60,7 @@ class TrajectoryCollector:
         self,
         action_type: str,
         content: str,
-        parameters: dict[str, Any] | None = None,
+        parameters: Optional[Dict[str, Any]] = None,
     ) -> None:
         """Record agent action."""
         self.trajectory.add_step(

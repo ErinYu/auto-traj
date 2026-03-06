@@ -5,7 +5,7 @@ Can be used with any agent framework by calling methods directly.
 Provides primitives for manual trajectory construction.
 """
 
-from typing import Any
+from typing import Any, Dict, Optional, Union
 from datetime import datetime
 
 from ...trajectory.schemas.atif_v16 import (
@@ -67,7 +67,7 @@ class TrajectoryRecorder:
     def record_tool_use(
         self,
         tool_name: str,
-        parameters: dict[str, Any] | None = None,
+        parameters: Optional[Dict[str, Any]] = None,
     ) -> None:
         """Record tool use action."""
         self.trajectory.add_step(
@@ -99,7 +99,7 @@ class TrajectoryRecorder:
             )
         )
 
-    def record_error(self, error: Exception | str) -> None:
+    def record_error(self, error: Union[Exception, str]) -> None:
         """Record error."""
         self.trajectory.add_step(
             TrajectoryStep(

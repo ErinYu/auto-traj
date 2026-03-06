@@ -15,9 +15,11 @@ Phase 2 migration path:
 import asyncio
 from asyncio import Queue
 from datetime import datetime
-from typing import Any
-from docker import DockerClient, from_env as docker_from_env
-from docker.models.containers import Container
+from typing import Any, Dict, Optional, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from docker import DockerClient
+    from docker.models.containers import Container
 
 from .base_sandbox import (
     SandboxInterface,
@@ -27,6 +29,16 @@ from .base_sandbox import (
     SandboxError,
     SandboxTimeoutError,
 )
+
+
+def _import_docker():
+    """Lazy import docker module to allow testing without it installed."""
+    try:
+        from docker import DockerClient, from_env as docker_from_env
+        from docker.models.containers import Container
+        return DockerClient, docker_from_env, Container
+    except ImportError:
+        return None, None, None
 
 
 class CodeExecutionSandbox(SandboxInterface):
@@ -45,10 +57,21 @@ class CodeExecutionSandbox(SandboxInterface):
     - Pre-warmed pool of 20-50 containers
     """
 
-    def __init__(self, docker_client: DockerClient | None = None):
-        self.docker = docker_client or docker_from_env()
-        self._container: Container | None = None
-        self._config: SandboxConfig | None = None
+    def __init__(self, docker_client: Optional[Any] = None):
+        DockerClient, docker_from_env, _ = _import_docker()
+
+        if docker_client is None:
+            if docker_from_env is None:
+                raise ImportError(
+                    "docker module is required for CodeExecutionSandbox. "
+                    "Install it with: pip install docker"
+                )
+            self.docker = docker_from_env()
+        else:
+            self.docker = docker_client
+
+        self._container: Optional[Any] = None
+        self._config: Optional[SandboxConfig] = None
 
     async def reset(self, config: SandboxConfig) -> EnvironmentState:
         """
@@ -85,7 +108,7 @@ class CodeExecutionSandbox(SandboxInterface):
     async def execute(
         self,
         code: str,
-        timeout_seconds: int | None = None,
+        timeout_seconds: Optional[int] = None,
     ) -> ExecutionResult:
         """Execute Python code in sandbox."""
         if not self._container:
@@ -126,7 +149,7 @@ class CodeExecutionSandbox(SandboxInterface):
                 ),
             )
 
-    async def validate_isolation(self) -> dict[str, bool]:
+    async def validate_isolation(self) -> Dict[str, bool]:
         """Verify sandbox isolation guarantees."""
         # TODO: Implement actual isolation checks
         return {

@@ -15,7 +15,7 @@ Orchestration benefits:
 """
 
 from datetime import timedelta
-from typing import Any, Callable
+from typing import Any, Callable, Dict
 from enum import Enum
 import asyncio
 
@@ -63,7 +63,7 @@ class WorkflowEngine:
         self.max_retries = max_retries
         self.retry_delay_seconds = retry_delay_seconds
         self.max_retry_delay_seconds = max_retry_delay_seconds
-        self._workflows: dict[str, Callable] = {}
+        self._workflows: Dict[str, Callable] = {}
 
     def register_workflow(
         self,

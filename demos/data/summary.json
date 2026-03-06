@@ -1,0 +1,9 @@
+{
+  "total_trajectories": 100,
+  "agent_framework": "langchain",
+  "generation_date": "2026-03-06T16:09:25.005902",
+  "task_types": 7,
+  "files": [
+    "batch_0000.json"
+  ]
+}

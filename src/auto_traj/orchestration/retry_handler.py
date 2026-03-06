@@ -10,7 +10,7 @@ Research-backed patterns from deepened plan:
 
 import asyncio
 import random
-from typing import Callable, TypeVar
+from typing import Any, Callable, TypeVar
 from dataclasses import dataclass
 
 T = TypeVar("T")

@@ -8,7 +8,9 @@ Research insights:
 - Materialized views for common aggregations
 """
 
-from typing import Any
+from typing import Any, Dict, List, Optional
+
+from ..schemas.atif_v16 import ATIFTrajectory
 
 
 class TrajectoryStore:
@@ -50,7 +52,7 @@ class TrajectoryStore:
     async def query(
         self,
         trajectory_id: str,
-    ) -> ATIFTrajectory | None:
+    ) -> Optional[ATIFTrajectory]:
         """Query single trajectory by ID."""
         # TODO: Implement query logic
         return None
@@ -59,8 +61,8 @@ class TrajectoryStore:
         self,
         start_date: str,
         end_date: str,
-        filters: dict[str, Any] | None = None,
-    ) -> list[ATIFTrajectory]:
+        filters: Optional[Dict[str, Any]] = None,
+    ) -> List[ATIFTrajectory]:
         """Query trajectories by date range with optional filters."""
         # TODO: Implement range query
         return []

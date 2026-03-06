@@ -9,9 +9,10 @@ Research insights:
 """
 
 from datetime import datetime, timedelta
-from typing import Any
+from typing import Any, Dict, Optional
 from dataclasses import dataclass, field
 from enum import Enum
+from functools import total_ordering
 import asyncio
 
 from ..sandbox.sandbox_pool import SandboxPool
@@ -45,16 +46,17 @@ class Job:
     code: str
     priority: JobPriority = JobPriority.NORMAL
     created_at: datetime = field(default_factory=datetime.utcnow)
-    scheduled_at: datetime | None = None
-    started_at: datetime | None = None
-    completed_at: datetime | None = None
+    scheduled_at: Optional[datetime] = None
+    started_at: Optional[datetime] = None
+    completed_at: Optional[datetime] = None
     status: JobStatus = JobStatus.PENDING
     timeout_seconds: int = 300
     retry_count: int = 0
     max_retries: int = 3
 
 
-@dataclass(order=True)
+@dataclass
+@total_ordering
 class JobQueueItem:
     """Job queue item with priority ordering."""
 
@@ -73,6 +75,13 @@ class JobQueueItem:
             }
             return priority_order[self.priority] < priority_order[other.priority]
         return self.created_at < other.created_at
+
+    def __eq__(self, other: object) -> bool:
+        """Compare items for equality."""
+        if not isinstance(other, JobQueueItem):
+            return NotImplemented
+        return (self.priority == other.priority and
+                self.created_at == other.created_at)
 
 
 class JobScheduler:
@@ -95,9 +104,9 @@ class JobScheduler:
         self.pool = sandbox_pool
         self.max_concurrent_jobs = max_concurrent_jobs
         self._job_queue: asyncio.Queue[JobQueueItem] = asyncio.Queue()
-        self._running_jobs: dict[str, asyncio.Task] = {}
-        self._job_history: dict[str, Job] = {}
-        self._worker_task: asyncio.Task | None = None
+        self._running_jobs: Dict[str, asyncio.Task] = {}
+        self._job_history: Dict[str, Job] = {}
+        self._worker_task: Optional[asyncio.Task] = None
 
     async def start(self) -> None:
         """Start the job scheduler worker."""

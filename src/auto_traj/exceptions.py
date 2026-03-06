@@ -1,12 +1,12 @@
 """Exception hierarchy for domain-specific error handling."""
 
-from typing import Any
+from typing import Any, Dict, Optional
 
 
 class TrajectoryPlatformError(Exception):
     """Base exception for all platform errors."""
 
-    def __init__(self, message: str, context: dict[str, Any] | None = None):
+    def __init__(self, message: str, context: Optional[Dict[str, Any]] = None):
         self.context = context or {}
         super().__init__(message)
 
@@ -14,7 +14,7 @@ class TrajectoryPlatformError(Exception):
 class SandboxSecurityError(TrajectoryPlatformError):
     """Sandbox isolation breach detected."""
 
-    def __init__(self, message: str, details: dict[str, Any] | None = None):
+    def __init__(self, message: str, details: Optional[Dict[str, Any]] = None):
         super().__init__(message, context=details or {})
 
 

@@ -15,8 +15,9 @@ Performance benchmarks from deepened plan:
 
 import asyncio
 from asyncio import Queue, QueueEmpty
+from contextlib import asynccontextmanager
 from datetime import datetime
-from typing import AsyncIterator
+from typing import AsyncIterator, Set
 
 from .base_sandbox import SandboxConfig, EnvironmentState
 from .code_execution_sandbox import CodeExecutionSandbox
@@ -42,7 +43,7 @@ class SandboxPool:
         self.pool_size = pool_size
         self.max_wait_seconds = max_wait_seconds
         self._warm_pool: Queue[CodeExecutionSandbox] = Queue(maxsize=pool_size)
-        self._active_sandboxes: set[CodeExecutionSandbox] = set()
+        self._active_sandboxes: Set[CodeExecutionSandbox] = set()
         self._initialized = False
 
     async def initialize(self, config: SandboxConfig) -> None:
@@ -61,6 +62,7 @@ class SandboxPool:
 
         self._initialized = True
 
+    @asynccontextmanager
     async def acquire(self) -> AsyncIterator[CodeExecutionSandbox]:
         """
         Acquire a sandbox from the pool.

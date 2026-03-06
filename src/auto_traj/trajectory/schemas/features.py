@@ -1,11 +1,11 @@
 """Statistical feature extraction for trajectory quality assessment."""
 
 from ..schemas.atif_v16 import ATIFTrajectory
-from typing import Any
+from typing import Any, Dict
 import numpy as np
 
 
-def extract_all_features(trajectory: ATIFTrajectory) -> dict[str, Any]:
+def extract_all_features(trajectory: ATIFTrajectory) -> Dict[str, Any]:
     """
     Extract comprehensive statistical features for TrajAD-style analysis.
 

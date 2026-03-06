@@ -1,9 +1,10 @@
 ---
 title: Agent Trajectory Data Harvesting & Refinement Platform
 type: feat
-status: active
+status: completed
 date: 2026-03-06
 deepened: 2026-03-06
+completed: 2026-03-07
 ---
 
 # Agent Trajectory Data Harvesting & Refinement Platform
@@ -1082,45 +1083,45 @@ TIER_POLICY = {
 
 **Deliverables**:
 
-- [ ] **Orchestration Layer (NEW)**
+- [x] **Orchestration Layer (NEW)**
   - Temporal/Prefect workflow engine setup
   - Job scheduling for sandbox execution
   - Retry logic with exponential backoff
   - Circuit breaker pattern for external services
 
-- [ ] **Code Execution Sandbox (Simplified)**
+- [x] **Code Execution Sandbox (Simplified)**
   - Docker-based Python execution environment (NOT Firecracker yet)
   - Deterministic state reset capability
   - Resource limits (CPU, memory, runtime)
   - Container pooling (20-50 warm containers)
   - Basic telemetry (execution time, memory usage)
 
-- [ ] **ATIF v1.6 Trajectory Collector**
+- [x] **ATIF v1.6 Trajectory Collector**
   - Pydantic v2 schema implementation with strict mode
   - Event capture for: thoughts, actions, observations, tool calls
   - Token and cost tracking
   - Local JSON storage
   - Validation pipeline
 
-- [ ] **Agent Integration (LangChain)**
+- [x] **Agent Integration (LangChain)**
   - LangChain agent wrapper for transparent trajectory recording
   - Support for ReAct agents
   - Basic tool instrumentation
   - CallbackHandler integration
 
-- [ ] **Quality Metrics (Simplified)**
+- [x] **Quality Metrics (Simplified)**
   - Task success rate tracking
   - Token efficiency measurement
   - Basic statistical anomaly detection
   - NO LLM-as-judge yet (add in Phase 3)
 
-- [ ] **Data Pipeline (MVP)**
+- [x] **Data Pipeline (MVP)**
   - Redis Streams for trajectory streaming (NOT Kafka yet)
   - Single-node ClickHouse deployment
   - Basic S3 integration for multimodal content
   - Simple data retention policy
 
-- [ ] **Demo Data Set**
+- [x] **Demo Data Set**
   - Collect 100+ trajectories from simple tasks
   - Demonstrate data export in ATIF format
 

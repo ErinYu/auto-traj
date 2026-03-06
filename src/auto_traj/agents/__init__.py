@@ -5,7 +5,10 @@ __all__ = [
     "wrappers",
 ]
 
-from auto_traj.agents.adapters.langchain_adapter import LangChainAdapter
-from auto_traj.agents.wrappers.trajectory_wrapper import TrajectoryCallbackHandler
+from auto_traj.agents.adapters.langchain_adapter import (
+    LangChainAdapter,
+    TrajectoryCallbackHandler,
+)
+from auto_traj.agents.wrappers.trajectory_wrapper import TrajectoryRecorder
 
-__all__ += ["LangChainAdapter", "TrajectoryCallbackHandler"]
+__all__ += ["LangChainAdapter", "TrajectoryCallbackHandler", "TrajectoryRecorder"]
