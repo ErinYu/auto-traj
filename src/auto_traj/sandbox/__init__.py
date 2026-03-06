@@ -11,6 +11,12 @@ from .base_sandbox import (
     SandboxStatus,
 )
 from .code_execution_sandbox import CodeExecutionSandbox
+from .api_simulation_env import APISimulationSandbox, MockEndpoint
+from .web_interaction_sandbox import (
+    WebInteractionSandbox,
+    BrowserConfig,
+    BrowserType,
+)
 from .sandbox_pool import SandboxPool
 
 __all__ = [
@@ -23,5 +29,10 @@ __all__ = [
     "SandboxTimeoutError",
     "SandboxStatus",
     "CodeExecutionSandbox",
+    "APISimulationSandbox",
+    "MockEndpoint",
+    "WebInteractionSandbox",
+    "BrowserConfig",
+    "BrowserType",
     "SandboxPool",
 ]
